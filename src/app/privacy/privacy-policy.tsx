@@ -40,7 +40,7 @@ const LEAD = 'font-medium text-foreground';
 const POLICIES: Record<Lang, Policy> = {
   es: {
     heading: 'Política de privacidad',
-    lastUpdated: '27 de noviembre de 2026',
+    lastUpdated: '30 de noviembre de 2026',
     lastUpdatedLabel: 'Última actualización',
     switchLabel: 'Read in English',
     sections: [
@@ -85,7 +85,7 @@ const POLICIES: Record<Lang, Policy> = {
             <ul className={LIST}>
               <li>Tu ubicación.</li>
               <li>Tus contactos, tus fotos ni tus archivos. Las fotos de progreso que añadas se quedan en tu dispositivo (más abajo).</li>
-              <li>Datos de Apple Salud ni de Google Fit.</li>
+              <li>Datos de Apple Salud ni de Health Connect para nuestros servidores. Si activas esa opción, se leen y se guardan solo en tu dispositivo (más abajo).</li>
               <li>
                 Identificadores de publicidad. La app no tiene anuncios ni SDK de analítica o
                 atribución.
@@ -284,7 +284,7 @@ const POLICIES: Record<Lang, Policy> = {
 
   en: {
     heading: 'Privacy policy',
-    lastUpdated: '27 November 2026',
+    lastUpdated: '30 November 2026',
     lastUpdatedLabel: 'Last updated',
     switchLabel: 'Leer en español',
     sections: [
@@ -326,7 +326,7 @@ const POLICIES: Record<Lang, Policy> = {
             <ul className={LIST}>
               <li>Your location.</li>
               <li>Your contacts, photos or files. Progress photos you add stay on your device (see below).</li>
-              <li>Data from Apple Health or Google Fit.</li>
+              <li>Apple Health or Health Connect data for our servers. If you turn that option on, it is read and written on your device only (see below).</li>
               <li>
                 Advertising identifiers. There are no ads and no analytics or attribution SDKs in
                 the app.

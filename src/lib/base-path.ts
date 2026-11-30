@@ -19,3 +19,11 @@ export const basePath =
 export function withBasePath(path: string): string {
   return `${basePath}${path.startsWith('/') ? path : `/${path}`}`;
 }
+
+/**
+ * Where the public pages live. Inside the native apps the bundle is served
+ * from capacitor://localhost (iOS) or https://localhost (Android), so a link
+ * that opens in the system browser has to point here instead: the browser
+ * cannot load the app's own local origin.
+ */
+export const PUBLIC_SITE_URL = 'https://sergiogd7.github.io/WorkoutPlanner';
