@@ -18,7 +18,8 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import AuthGuard from "@/components/auth-guard";
-import { withBasePath } from "@/lib/base-path";
+import { PUBLIC_SITE_URL, withBasePath } from "@/lib/base-path";
+import { isNativeApp } from "@/lib/native";
 import BackupDataForm from "@/components/backup-data-form";
 import ImportHistoryForm from "@/components/import-history-form";
 import DeleteAccountDialog from "@/components/delete-account-dialog";
@@ -46,6 +47,10 @@ export default function AdvancedSettingsPage() {
   const { requestNotificationPermission } = useRestTimer();
   const { toast } = useToast();
   const router = useRouter();
+  const [privacyBase, setPrivacyBase] = useState(() => withBasePath(""));
+  useEffect(() => {
+    if (isNativeApp()) setPrivacyBase(PUBLIC_SITE_URL);
+  }, []);
 
   const unit = settings.weightUnit;
   // The field is free text while it is being typed, so a half-entered "7" does
@@ -509,8 +514,13 @@ export default function AdvancedSettingsPage() {
                     the link to the system browser, which does not share the
                     WebView's storage — so the page cannot read the app's saved
                     language and would fall back to the phone's. */}
+                {/* In the apps the link leaves the WebView for the system
+                    browser, which cannot open the app's local origin
+                    (capacitor://localhost, https://localhost): it gets the
+                    public URL. Decided after mount, since the static export is
+                    rendered without knowing where it will run. */}
                 <a
-                  href={`${withBasePath('/privacy')}?lang=${language}`}
+                  href={`${privacyBase}/privacy?lang=${language}`}
                   className="text-sm text-primary underline"
                   target="_blank"
                   rel="noreferrer"
